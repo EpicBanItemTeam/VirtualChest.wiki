@@ -71,7 +71,7 @@ Please refer to the [Minecraft Wiki](https://minecraft.gamepedia.com/Formatting_
 
 The value of this option should be a positive integer, which means how many rows the menu should have.
 
-In theory, any positive number is acceptable, but in fact, a number greater than 6 will affect the players' experience.
+In theory, any positive number is acceptable, but in fact, a number greater than 6 will affect the players' game experience.
 
 ### `Slot0`, `Slot1`, etc.
 
