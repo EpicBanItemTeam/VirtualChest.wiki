@@ -11,13 +11,13 @@ virtualchest {
   TextTitle = "Example"
   Rows = 6
   Slot0 {
-    // configuration for slot 0
+    // configuration for slot 0 (1st slot)
   }
   Slot1 {
-    // configuration for slot 0
+    // configuration for slot 1 (2nd slot)
   }
   Slot2 {
-    // configuration for slot 0
+    // configuration for slot 2 (3rd slot)
   }
   TriggerItem {
     ItemType = "minecraft:compass"
