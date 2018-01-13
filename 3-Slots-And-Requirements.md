@@ -26,7 +26,7 @@ Slot0 {
 }
 ```
 
-The configuration for slots contains 5 options: `Item`, `Requirements`, `PrimaryAction`, `SecondaryAction`, and `IgnoredPermissions` (not shown above).
+The configuration for slots contains 7 options: `Item`, `Requirements`, `PrimaryAction`, `SecondaryAction`, `PrimaryShiftAction` (not shown above), `SecondaryShiftAction` (not shown above), and `IgnoredPermissions` (not shown above).
 
 ## `Item`
 
@@ -96,6 +96,25 @@ Whether the item shows its enchantments or not, could be either `true` or `false
 ### The `HideAttributes` attribute
 
 Whether the item (usually tools) shows its attributes or not, could be either `true` or `false`.
+
+### The `RepresentedPlayer` attribute
+
+What the represented player is if the target item is a skull head. The value of this attribute should be an object (also called a section). A `UUID` is required, while a `Name` could be optional. For example:
+
+```hocon
+RepresentedPlayer = {
+  UUID = "%player_uuid%"
+}
+```
+
+It will show the player's own skull head. Here is another example for a specific player:
+
+```hocon
+RepresentedPlayer = {
+  UUID = "61699b2e-d327-4a01-9f1e-0ea8c3f06bc6"
+  Name = "Dinnerbone"
+}
+```
 
 ## `Requirements`
 
@@ -198,6 +217,10 @@ PrimaryAction {
 ```
 
 It rules that the player must hold at least 9 wheats to click the item in order to trigger actions. The `UnsafeDamage` option is not required, and if it is absent, it means that any meta matches. This feature is often used to make chest shop menus, in which a player can hold something for selling them.
+
+## `PrimaryShiftAction` and `SecondaryShiftAction`
+
+`PrimaryShiftAction` and `SecondaryShiftAction` are similar to `PrimaryAction` and `SecondaryAction` respectively, but they will be trigger when target players click the item with their shift key pressed. If not set, `PrimaryShiftAction` will behave the same as `PrimaryAction`, and correspondingly, `SecondaryShiftAction` will behave the same as `SecondaryAction` .
 
 ## `IgnoredPermissions`
 
