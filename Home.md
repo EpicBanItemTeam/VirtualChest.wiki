@@ -4,13 +4,13 @@ Welcome to the VirtualChest wiki. This wiki contains some instructions and examp
 
 VirtualChest is a [Sponge](https://www.spongepowered.org/) Plugin, which make it possible to create a menu with chest GUI. There are several Bukkit plugins having similar features, such as ChestCommands, BossShop, and DeluxeMenus.
 
-The whole wiki is based on version 0.4.x of VirtualChest.
+The whole wiki is based on version 1.x of VirtualChest. All the configuration files for v0.4.x should also be able to migrate to v1.x without modifying anything.
 
 ## Dependencies
 
-VirtualChest v0.4.x is designed to work normally on the newest version of SpongeForge/SpongeVanilla 1.10.2, 1.11.2, and 1.12.x. In other words, it should work normally under SpongeAPI v5.1.0, v6.0.0, and v7.0.0.
+VirtualChest v1.x is designed to work normally on the latest stable version of SpongeForge/SpongeVanilla 1.10.2, 1.11.2, and 1.12.x. In other words, it should work normally under SpongeAPI v5.1.0, v6.0.0, and v7.0.0.
 
-It's recommended to install a [PlaceholderAPI](https://ore.spongepowered.org/rojo8399/PlaceholderAPI) plugin on your server in order to show different instructions to different player. VirtualChest v0.4.x supports both PlaceholderAPI v3.x and v4.x.
+VirtualChest v1.x depends on [PlaceholderAPI](https://ore.spongepowered.org/rojo8399/PlaceholderAPI) v4.x. Please check if the correct version of PlaceholderAPI is installed on the server.
 
 ## Download and install the plugin
 
@@ -42,9 +42,30 @@ Please provide as much information as possible to help me find out what went wro
 * The version of PlaceholderAPI if it is available
 * The `fml-server-latest.log` or `latest.log` (usually stored in pastebin)
 
+## VirtualChestAPI
+
+VirtualChest is gradually improving the API for third-party developers. Now it can be obtained by maven repository or direct download (from GitHub Releases, Ore, etc.).
+
+Here is a typical configuration part for adding VirtualChestAPI v1.x to Gradle project:
+
+```groovy
+repositories {
+    maven {
+        name = 'virtualchest'
+        url = 'https://dl.bintray.com/zzzz/VirtualChest'
+    }
+}
+
+dependencies {
+    compile 'com.github.ustc_zzzz:VirtualChestAPI:1.+'
+}
+```
+
+The version number of VirtualChestAPI would be consistent with VirtualChest itself.
+
 ## License
 
-The source code of VirtualChest is under [LGPLv3](https://github.com/ustc-zzzz/VirtualChest/blob/master/LICENSE) license.
+The source code of VirtualChest (including VirtualChestAPI) is under [LGPLv3](https://github.com/ustc-zzzz/VirtualChest/blob/master/LICENSE) license.
 
 [![CC-BY-SA 4.0](https://i.creativecommons.org/l/by-sa/4.0/88x31.png)](http://creativecommons.org/licenses/by-sa/4.0/)
 The whole VirtualChest wiki is under [CC-BY-SA 4.0](http://creativecommons.org/licenses/by-sa/4.0/) license.
