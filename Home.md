@@ -35,12 +35,13 @@ There are two ways recommended for reporting bugs and suggesting new features:
 * Replying on the [Sponge Forum](https://forums.spongepowered.org/t/virtualchest/17917)
 * Submitting an [Issue](https://github.com/ustc-zzzz/VirtualChest/issues) or a [Pull Request](https://github.com/ustc-zzzz/VirtualChest/pulls) on GitHub
 
-Please provide as much information as possible to help me find out what went wrong if you want to report bugs. It is highly recommended to provide the following information:
+Please provide as much information as possible to help the author find out what went wrong if you want to report bugs. It is highly recommended to provide the following information:
 
 * The version of VirtualChest
-* The version of SpongeForge/SpongeVanilla and Minecraft Forge/Vanilla Minecraft
-* The version of PlaceholderAPI if it is available
-* The `fml-server-latest.log` or `latest.log` (usually stored in pastebin)
+* The version of PlaceholderAPI
+* The information about economy and permission plugin if available
+* The version of SpongeForge/SpongeVanilla and MinecraftForge/Minecraft
+* The `fml-server-latest.log` or `latest.log` (recommended to copy into pastebin)
 
 ## VirtualChestAPI
 
