@@ -341,6 +341,25 @@ HandheldItem {
 
 `UnsafeData` is used for matching nbt tags of items. The detection logic for matching nbt tags is same as [what `/testfor` does](https://minecraft.gamepedia.com/Commands#testfor).
 
+Here is an example for checking if the item has the corresponding display name and lore texts:
+
+```hocon
+HandheldItem {
+  UnsafeDamage = 1
+  ItemType = "minecraft:coal"
+  UnsafeData {
+    display {
+      Name = "§lCoal Buyer"
+      Lore = [
+        "§e1xCoal => $10"
+      ]
+    }
+  }
+}
+```
+
+Please notice that the `UnsafeData` field represents the rule that matches nbt tags directly, so use `§` instead of `&` for formatted codes.
+
 ### The `SearchInventory` field
 
 The default of `SearchInventory` field is `false`. If it is set to true, not only the players' cursors but also their inventories will be searched to match the `HandheldItem` field. Since the player's inventory is large enough, the value of the`Count` field can even be set to an integer greater than the max stack size (usually it is 64).
