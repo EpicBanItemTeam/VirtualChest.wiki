@@ -135,6 +135,19 @@ TriggerItem {
 }
 ```
 
-# Other Options
+### `OpenCommand`
 
-// TODO
+This value of this option should describe an action which would be submitted at the moment of opening the chest GUI.
+
+### `CloseCommand`
+
+This value of this option should describe an action which would be submitted at the moment of closing the chest GUI.
+
+### `UpdateIntervalTick`
+
+This value of this option determines the update interval ticks between two updates. No updates will be performed if it set to 0 or it is not set.
+
+### `AcceptableActionIntervalTick`
+
+This value of this option determines the minimal interval between two clicks. The player can click the menu all the time if it is set to 0 and the value of `acceptable-action-interval-tick` will be inherited if it is not set.
+
