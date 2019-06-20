@@ -55,7 +55,7 @@ Opens a specific `<inventory>` to specified players.
 
 This command could be executed by the server console, command blocks, etc.
 
-If the executor is a player, the player should have the `virtualchest.open.others.<inventory>` permission for opening the `<inventory>` to others.
+If the executor is a player, the player should have the `virtualchest.open.others.<inventory>` permission for opening the `<inventory>` to others and `virtualchest.open.self.<inventory>` for themselves.
 
 Selectors are able to be used in this command. For example, command `/vc o <inventory> @a` will show an `<inventory>` to all the online players.
 
@@ -71,16 +71,35 @@ If the executor is a player, and the player does not has any permission to open 
 
 The executor should has `virtualchest.list` permission.
 
-# Permissions
+## `/vc u <inventory>` or `/vc update <inventory>`
 
-| Permission String                  | Description                              |
-| :--------------------------------- | :--------------------------------------- |
-| `virtualchest`                     | All the permissions related to VirtualChest |
-| `virtualchest.list`                | Permission for listing all the menus     |
-| `virtualchest.reload`              | Permission for reloading plugin          |
-| `virtualchest.bypass`              | Permission for ignoring click frequency restriction |
-| `virtualchest.open`                | Permission for opening any inventory to anyone |
-| `virtualchest.open.others`         | Permission for opening any inventory to other players |
-| `virtualchest.open.self`           | Permission for opening any inventory to the executor itself |
-| `virtualchest.open.others.example` | Permission for opening an inventory named `example` to other players |
-| `virtualchest.open.self.example`   | Permission for opening an inventory named `example` to the executor itself |
+Force to update a specific `<inventory>` to specified players.
+
+This command could be executed by the server console, command blocks, etc.
+
+If the executor is a player, the player should have the `virtualchest.update.others.<inventory>` permission for opening the `<inventory>` to others and `virtualchest.update.self.<inventory>` for themselves.
+
+Selectors are able to be used in this command. For example, command `/vc u <inventory> @a` will show an `<inventory>` to all the online players.
+
+No force update will be performed if the corresponding inventory is not opened for the specified player, so if multiple players are specified, part of them may receive force updates while the rest of those may receive nothing.
+
+The name of an `<inventory>` is determined by the name of configuration files.
+
+## Permissions
+
+| Permission String                    | Description                                      |
+| :----------------------------------- | :----------------------------------------------- |
+| `virtualchest`                       | All the permissions related to VirtualChest |
+| `virtualchest.list`                  | Permission for listing all the menus |
+| `virtualchest.reload`                | Permission for reloading plugin |
+| `virtualchest.bypass`                | Permission for ignoring click frequency restriction |
+| `virtualchest.open`                  | Permission for opening any inventory to anyone   |
+| `virtualchest.open.others`           | Permission for opening any inventory to other players |
+| `virtualchest.open.self`             | Permission for opening any inventory to the executor itself |
+| `virtualchest.open.others.example`   | Permission for opening an inventory named `example` to other players |
+| `virtualchest.open.self.example`     | Permission for opening an inventory named `example` to the executor itself |
+| `virtualchest.update`                | Permission for force updates to any inventory and anyone |
+| `virtualchest.update.others`         | Permission for force updates to any inventory and other players |
+| `virtualchest.update.self`           | Permission for force updates to any inventory and the executor itself |
+| `virtualchest.update.others.example` | Permission for force updates to an inventory named `example` and other players |
+| `virtualchest.update.self.example`   | Permission for force updates to an inventory named `example` and the executor itself |
