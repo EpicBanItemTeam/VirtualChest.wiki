@@ -1,4 +1,4 @@
-# Commands
+## Commands
 
 The following three command names are equivalent:
 
@@ -6,14 +6,13 @@ The following three command names are equivalent:
 * `/vchest`
 * `/vc`
 
-
 ### `/vc v` or `/vc version`
 
 Shows the version and other information of this plugin.
 
 Sample output:
 
-```
+```plain
 ================================================================
 VirtualChest v0.4.0
 A sponge plugin providing virtual chest GUIs for menus.
@@ -31,7 +30,7 @@ Reloads configurations, which contains the main configuration (`config/virtualch
 
 Sample output:
 
-```
+```plain
 Start reloading for VirtualChest ...
 Reloading complete for VirtualChest.
 ```
@@ -85,4 +84,3 @@ The executor should has `virtualchest.list` permission.
 | `virtualchest.open.self`           | Permission for opening any inventory to the executor itself |
 | `virtualchest.open.others.example` | Permission for opening an inventory named `example` to other players |
 | `virtualchest.open.self.example`   | Permission for opening an inventory named `example` to the executor itself |
-

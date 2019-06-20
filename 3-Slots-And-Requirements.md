@@ -14,11 +14,7 @@ Slot0 {
       "&eYou can left or right click to buy some wheats"
     ]
   }
-  PrimaryAction {
-    Command = "cost: 10; console: give %player_name% minecraft:wheat 9"
-    KeepInventoryOpen = true
-  }
-  SecondaryAction {
+  Action {
     Command = "cost: 10; console: give %player_name% minecraft:wheat 9"
     KeepInventoryOpen = true
   }
@@ -26,7 +22,19 @@ Slot0 {
 }
 ```
 
-The configuration for slots contains 7 options: `Item`, `Requirements`, `PrimaryAction`, `SecondaryAction`, `PrimaryShiftAction` (not shown above), `SecondaryShiftAction` (not shown above), and `IgnoredPermissions` (not shown above).
+The configuration for slots contains 8 options, 3 of which are shown above:
+
+* `Item`
+* `Action`
+* `Requirements`
+
+And there are also 5 options not shown above:
+
+* `PrimaryAction`
+* `SecondaryAction`
+* `PrimaryShiftAction`
+* `SecondaryShiftAction`
+* `IgnoredPermissions`
 
 ## `Item`
 
@@ -274,7 +282,7 @@ Slot0 {
 
 All the provided permissions will be set to `true` when actions begins to be executed, and they will be set to their original value as soon as all the actions are executed. Thanks to the Sponge's Permission Context system I am able to implement the temporary permission system which is safe enough.
 
-# Identifing Items
+## Identifing Items
 
 `HandheldItem` is the key of a field which should be defined in `PrimaryAction`, `SecondaryAction`, `PrimaryShiftAction`, or `SecondaryShiftAction`. `HandheldItem`s are used for identifing items and perform different actions for different items. In other words, `HandheldItem`s are treated as item filters in VirtualChest.
 
@@ -439,7 +447,7 @@ HandheldItem {
 
 All you also need to do is just the adjustion of the action to be executed (such as the money to be given and the item to be deducted).
 
-# Available Action Prefixes
+## Available Action Prefixes
 
 ### Empty prefix
 
@@ -447,7 +455,7 @@ An empty prefix means that the action is a command which will be executed by the
 
 ### The `console` prefix
 
-`console ` means that the main part of the action will be executed by the server console.
+`console` means that the main part of the action will be executed by the server console.
 
 ### The `tell` prefix
 
@@ -491,9 +499,8 @@ An empty prefix means that the action is a command which will be executed by the
 
 ### The `sound` prefix
 
-`sound` means that a sound event will be fired. The sound name (such as `minecraft:block.chest.open `, `minecraft:block.chest.close`, etc.) and sound volume (between 0.0 and 2.0 in most cases) can be speficied by the main part of the action which are seperated by a colon(`:`). For example, `sound: minecraft:block.chest.open:0.5`, `sound: minecraft:block.chest.close:2.0`, etc. The sound volume is optional and the default value is 1 (`sound: minecraft:block.chest.open` is equivalent to `sound: minecraft:block.chest.open:1.0`).
+`sound` means that a sound event will be fired. The sound name (such as `minecraft:block.chest.open`, `minecraft:block.chest.close`, etc.) and sound volume (between 0.0 and 2.0 in most cases) can be speficied by the main part of the action which are seperated by a colon(`:`). For example, `sound: minecraft:block.chest.open:0.5`, `sound: minecraft:block.chest.close:2.0`, etc. The sound volume is optional and the default value is 1 (`sound: minecraft:block.chest.open` is equivalent to `sound: minecraft:block.chest.open:1.0`).
 
 ### The `sound-with-pitch` prefix
 
 `sound-with-pitch` means that a sound event with particular sound pitch will be fired. It can even play a song with note block sounds and `delay`s. The sound name, sound volume, and the sound pitch can be provided by the main part of the action orderly which are seperated by a colon(`:`). For example, `sound-with-pitch: minecraft:block.note.harp:0.5:1.5`, `sound-with-pitch: minecraft:block.note.harp:2.0:3.0`, etc. The sound volume is optional and the default value is 1 (`sound-with-pitch: minecraft:block.note.harp:1.5` is equivalent to `sound-with-pitch: minecraft:block.note.harp:1.0:1.5`).
-
