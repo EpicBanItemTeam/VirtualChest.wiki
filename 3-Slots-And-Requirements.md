@@ -341,7 +341,7 @@ HandheldItem {
 
 `UnsafeData` is used for matching nbt tags of items. The detection logic for matching nbt tags is same as [what `/testfor` does](https://minecraft.gamepedia.com/Commands#testfor).
 
-Here is an example for checking if the item has the corresponding display name and lore texts:
+Unlike the configuration in `Item`, here you need to handle raw NBT and `§` should be used in some places instead of `&`. Here is an example for checking if the item has the corresponding display name and lore texts:
 
 ```hocon
 HandheldItem {
